@@ -1,0 +1,52 @@
+﻿@model IEnumerable<Domain.DTOs.PersonaWithNombreDeptDto>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Apellidos</th>
+            <th>Teléfono</th>
+            <th>Dirección</th>
+            <th>Foto</th>
+            <th>Departamento</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+                <tr>
+                    <td>@item.Persona.Nombre</td>
+                    <td>@item.Persona.Apellidos</td>
+                    <td>@item.Persona.Telefono</td>
+                    <td>@item.Persona.Direccion</td>
+                    <td>
+                    @if (!string.IsNullOrEmpty(item.Persona.Foto))
+                    {
+                                <img src="@item.Persona.Foto" alt="Foto de @item.Persona.Nombre" style="width:60px; height:auto;" />
+                    }
+                    else
+                    {
+                                <span>No disponible</span>
+                    }
+                    </td>
+                    <td>@item.NombreDepartamento</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Persona.Id" class="btn btn-warning btn-sm">Edit</a>
+                        <a asp-action="Details" asp-route-id="@item.Persona.Id" class="btn btn-info btn-sm">Details</a>
+                        <a asp-action="Delete" asp-route-id="@item.Persona.Id" class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+        }
+    </tbody>
+</table>

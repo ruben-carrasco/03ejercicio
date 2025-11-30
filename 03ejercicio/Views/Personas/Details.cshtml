@@ -1,0 +1,45 @@
+﻿@model Domain.DTOs.PersonaWithNombreDeptDto
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Persona</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Nombre</dt>
+        <dd class="col-sm-10">@Model.Persona.Nombre</dd>
+
+        <dt class="col-sm-2">Apellidos</dt>
+        <dd class="col-sm-10">@Model.Persona.Apellidos</dd>
+
+        <dt class="col-sm-2">Teléfono</dt>
+        <dd class="col-sm-10">@Model.Persona.Telefono</dd>
+
+        <dt class="col-sm-2">Dirección</dt>
+        <dd class="col-sm-10">@Model.Persona.Direccion</dd>
+
+        <dt class="col-sm-2">Foto</dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.Persona.Foto))
+            {
+                    <img src="@Model.Persona.Foto" alt="Foto de @Model.Persona.Nombre" style="width:100px; height:auto;" />
+            }
+            else
+            {
+                    <span>No disponible</span>
+            }
+        </dd>
+
+        <dt class="col-sm-2">Departamento</dt>
+        <dd class="col-sm-10">@Model.NombreDepartamento</dd>
+    </dl>
+</div>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Persona.Id" class="btn btn-warning">Edit</a> |
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>
